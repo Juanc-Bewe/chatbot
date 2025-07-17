@@ -7,6 +7,8 @@ export let isInitialized: boolean = false;
 export let container: HTMLDivElement | null = null;
 /** Reference to the React root instance for rendering the chat widget */
 export let root: Root | null = null;
+/** Flag indicating whether the iframe is currently visible */
+export let isIframeVisible: boolean = false;
 
 /**
  * Debug function to show memory references and prove variable sharing
@@ -18,6 +20,7 @@ export const debugState = () => {
   console.log('isInitialized reference:', isInitialized);
   console.log('container reference:', container);
   console.log('root reference:', root);
+  console.log('isIframeVisible reference:', isIframeVisible);
 
   // This shows the module scope binding
   console.log('📍 Module execution count:', ++moduleExecutionCount);
@@ -26,6 +29,7 @@ export const debugState = () => {
     isInitialized,
     container,
     root,
+    isIframeVisible,
     executionCount: moduleExecutionCount,
   };
 };
@@ -43,21 +47,33 @@ export const updateState = (
     isInitialized: boolean;
     container: HTMLDivElement | null;
     root: Root | null;
+    isIframeVisible: boolean;
   }>,
 ) => {
   if (newState.isInitialized !== undefined) isInitialized = newState.isInitialized;
   if (newState.container !== undefined) container = newState.container;
   if (newState.root !== undefined) root = newState.root;
+  if (newState.isIframeVisible !== undefined) isIframeVisible = newState.isIframeVisible;
+};
+
+/**
+ * Toggles the iframe visibility state
+ * @returns boolean - The new iframe visibility state
+ */
+export const toggleIframeVisibility = (): boolean => {
+  isIframeVisible = !isIframeVisible;
+  return isIframeVisible;
 };
 
 /**
  * Returns the current SDK state
- * @returns Object containing the current state of isInitialized, container, and root
+ * @returns Object containing the current state of isInitialized, container, root, and isIframeVisible
  */
 export const getState = () => ({
   isInitialized,
   container,
   root,
+  isIframeVisible,
 });
 
 // Module executes immediately when loaded
