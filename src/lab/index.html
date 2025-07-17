@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat SDK - CDN Example</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+
+      .demo-container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+      }
+
+      .button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        margin: 5px;
+      }
+
+      .button:hover {
+        background-color: #0056b3;
+      }
+
+      .status {
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+        background-color: #e3f2fd;
+        border-left: 4px solid #2196f3;
+      }
+
+      .code-example {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        border: 1px solid #e9ecef;
+        font-family: "Courier New", monospace;
+        font-size: 14px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-container">
+      <h1>🚀 Chat SDK - CDN Integration Example</h1>
+      <p>
+        This example demonstrates how to use the Chat SDK when loaded from a
+        CDN.
+      </p>
+
+      <div class="status" id="sdkStatus">⏳ Loading SDK from CDN...</div>
+
+      <h2>🎮 Demo Controls</h2>
+      <button class="button" onclick="initializeChatWidget()">
+        Initialize Chat Widget
+      </button>
+      <button class="button" onclick="destroyChatWidget()">
+        Destroy Chat Widget
+      </button>
+      <button class="button" onclick="toggleTheme()">Toggle Theme</button>
+    </div>
+
+    <!-- Import SDK JavaScript from CDN -->
+    <script src="http://localhost:3040/umd/index.js"></script>
+
+    <script>
+      let currentTheme = "light";
+      let isWidgetInitialized = false;
+
+      /**
+       * Update the status display
+       * @param {string} message - Status message to display
+       * @param {string} type - Type of status (success, error, info)
+       */
+      function updateStatus(message, type = "info") {
+        const statusEl = document.getElementById("sdkStatus");
+        const icons = {
+          success: "✅",
+          error: "❌",
+          info: "ℹ️",
+          loading: "⏳",
+        };
+        statusEl.textContent = `${icons[type]} ${message}`;
+      }
+
+      /**
+       * Initialize the chat widget
+       */
+      function initializeChatWidget() {
+        try {
+          if (!window.chatsdk) {
+            updateStatus(
+              "SDK not loaded yet. Please wait and try again.",
+              "error"
+            );
+            return;
+          }
+
+          if (isWidgetInitialized) {
+            updateStatus("Chat widget is already initialized.", "info");
+            return;
+          }
+
+          // Initialize the SDK
+          window.chatsdk.init({
+            apiKey: "demo-api-key-" + Date.now(),
+            theme: currentTheme,
+            position: "bottom-right",
+            position: "top-left",
+          });
+
+          isWidgetInitialized = true;
+
+          updateStatus("Chat widget initialized successfully!", "success");
+        } catch (error) {
+          console.error("Failed to initialize chat widget:", error);
+          updateStatus(
+            "Failed to initialize chat widget: " + error.message,
+            "error"
+          );
+        }
+      }
+
+      /**
+       * Destroy the chat widget
+       */
+      function destroyChatWidget() {
+        try {
+          if (!isWidgetInitialized) {
+            updateStatus("No chat widget to destroy.", "info");
+            return;
+          }
+
+          // Check if destroy function exists
+          if (window.chatsdk && window.chatsdk.destroy) {
+            window.chatsdk.destroy();
+          } else {
+            // Manual cleanup if destroy function doesn't exist
+            const container = document.getElementById("chatsdk-container");
+            if (container) {
+              container.remove();
+            }
+          }
+
+          isWidgetInitialized = false;
+          updateStatus("Chat widget destroyed successfully!", "success");
+        } catch (error) {
+          console.error("Failed to destroy chat widget:", error);
+          updateStatus(
+            "Failed to destroy chat widget: " + error.message,
+            "error"
+          );
+        }
+      }
+
+      /**
+       * Toggle between light and dark theme
+       */
+      function toggleTheme() {
+        currentTheme = currentTheme === "light" ? "dark" : "light";
+        updateStatus(`Theme switched to: ${currentTheme}`, "info");
+
+        // If widget is initialized, destroy and recreate with new theme
+        if (isWidgetInitialized) {
+          destroyChatWidget();
+          setTimeout(() => {
+            initializeChatWidget();
+          }, 100);
+        }
+      }
+
+      // Check SDK availability when page loads
+      window.addEventListener("load", () => {
+        if (window.chatsdk) {
+          updateStatus("SDK loaded successfully from CDN!", "success");
+          console.log("Available SDK functions:", Object.keys(window.chatsdk));
+        } else {
+          updateStatus("Failed to load SDK from CDN", "error");
+        }
+      });
+
+      // Handle script loading errors
+      window.addEventListener("error", (event) => {
+        if (event.target.src && event.target.src.includes("localhost:3040")) {
+          updateStatus(
+            "Failed to load SDK from CDN. Make sure the CDN server is running.",
+            "error"
+          );
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<!-- <script>
+  (function () {
+    if (!window.chatbase || window.chatbase("getState") !== "initialized") {
+      window.chatbase = (...arguments) => {
+        if (!window.chatbase.q) {
+          window.chatbase.q = [];
+        }
+        window.chatbase.q.push(arguments);
+      };
+      window.chatbase = new Proxy(window.chatbase, {
+        get(target, prop) {
+          if (prop === "q") {
+            return target.q;
+          }
+          return (...args) => target(prop, ...args);
+        },
+      });
+    }
+    const onLoad = function () {
+      const script = document.createElement("script");
+      script.src = "https://www.chatbase.co/embed.min.js";
+      script.id = "wIDQZyJy-CC7v_OaNBO5H";
+      script.domain = "www.chatbase.co";
+      document.body.appendChild(script);
+    };
+    if (document.readyState === "complete") {
+      onLoad();
+    } else {
+      window.addEventListener("load", onLoad);
+    }
+  })();
+</script> -->

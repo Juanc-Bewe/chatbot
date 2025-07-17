@@ -1,0 +1,34 @@
+---
+alwaysApply: true
+---
+
+## 1. Development Environment Commands
+
+### 1.1. Restricted Commands
+- **DO NOT** execute run commands for development servers (e.g., `bun run dev`, `npm run dev`, `yarn dev`)
+- Only execute build commands when explicitly necessary for the task
+- Focus on code analysis, file modifications, and structural changes rather than running development servers
+- If a development server needs to be started, provide instructions for the user to run it manually
+
+## 2. Documentation Standards (JSDoc)
+
+All interfaces, types, functions, and classes must include JSDoc comments following these patterns:
+
+### 2.1. Interfaces and Types
+- Must include a description of the interface purpose
+- Each property should have a JSDoc comment explaining its purpose
+- Use `@example` for complex interfaces when helpful
+
+### 2.2. Functions and Methods
+- Must include a description of the function's purpose
+- Use `@param` for each parameter with type and description
+- Use `@returns` to describe the return value
+- Use `@throws` when the function can throw specific errors
+
+### 2.3. Ports (Hexagonal Architecture)
+- Must explain the port's role in the architecture
+- Include implementation-agnostic descriptions
+- Document all method contracts clearly
+- Must explain the port's role in the architecture
+- Include implementation-agnostic descriptions
+- Document all method contracts clearly

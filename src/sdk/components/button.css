@@ -1,0 +1,106 @@
+/* Floating circular button styles */
+.floating-button {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  user-select: none;
+}
+
+.floating-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.floating-button:active {
+  transform: scale(0.95);
+}
+
+.floating-button:focus {
+  outline: 2px solid #1ea7fd;
+  outline-offset: 2px;
+}
+
+/* Primary button styling */
+.floating-button--primary {
+  background-color: var(--button-bg-color, #1ea7fd);
+  color: white;
+}
+
+/* Secondary button styling */
+.floating-button--secondary {
+  background-color: white;
+  color: #333;
+  border: 2px solid #e0e0e0;
+}
+
+/* Size variants */
+.floating-button--small {
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+}
+
+.floating-button--medium {
+  width: 56px;
+  height: 56px;
+  font-size: 20px;
+}
+
+.floating-button--large {
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+}
+
+/* Position variants */
+.floating-button--bottom-right {
+  bottom: 24px;
+  right: 24px;
+}
+
+.floating-button--bottom-left {
+  bottom: 24px;
+  left: 24px;
+}
+
+.floating-button--top-right {
+  top: 24px;
+  right: 24px;
+}
+
+.floating-button--top-left {
+  top: 24px;
+  left: 24px;
+}
+
+/* Responsive positioning for smaller screens */
+@media (max-width: 768px) {
+  .floating-button--bottom-right,
+  .floating-button--top-right {
+    right: 16px;
+  }
+  
+  .floating-button--bottom-left,
+  .floating-button--top-left {
+    left: 16px;
+  }
+  
+  .floating-button--bottom-right,
+  .floating-button--bottom-left {
+    bottom: 16px;
+  }
+  
+  .floating-button--top-right,
+  .floating-button--top-left {
+    top: 16px;
+  }
+} 
