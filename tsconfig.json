@@ -16,5 +16,5 @@
       "@lab/*": ["src/lab/*"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "global.d.ts"],
 }
