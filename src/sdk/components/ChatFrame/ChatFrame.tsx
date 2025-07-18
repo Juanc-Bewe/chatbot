@@ -1,6 +1,6 @@
-import type React from 'react';
-import { useState, useEffect } from 'react';
-import './chat-frame.css';
+import type React from "react";
+import { useState, useEffect } from "react";
+import "./chat-frame.css";
 
 /**
  * Props interface for the ChatIframe component
@@ -11,8 +11,8 @@ export interface ChatIframeProps {
   isVisible: boolean;
   /** Position configuration for the iframe */
   position: {
-    vertical: 'top' | 'bottom';
-    horizontal: 'left' | 'right';
+    vertical: "top" | "bottom";
+    horizontal: "left" | "right";
   };
 }
 
@@ -21,15 +21,15 @@ export interface ChatIframeProps {
  * @param props - ChatIframe props containing visibility and position
  * @returns JSX element representing the iframe
  */
-export const ChatIframe: React.FC<ChatIframeProps> = ({ 
+export const ChatIframe: React.FC<ChatIframeProps> = ({
   isVisible,
-  position
+  position,
 }) => {
   const [shouldRender, setShouldRender] = useState(false);
   const [isAnimatingIn, setIsAnimatingIn] = useState(false);
   const [windowSize, setWindowSize] = useState({
     width: window.innerWidth,
-    height: window.innerHeight
+    height: window.innerHeight,
   });
 
   /**
@@ -63,12 +63,12 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
     const handleResize = () => {
       setWindowSize({
         width: window.innerWidth,
-        height: window.innerHeight
+        height: window.innerHeight,
       });
     };
 
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   if (!shouldRender) return null;
@@ -78,38 +78,38 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
    * @returns String of CSS class names
    */
   const getClassNames = (): string => {
-    const classes = ['chat-iframe'];
-    
+    const classes = ["chat-iframe"];
+
     // Add animation state classes
     if (isAnimatingIn) {
-      classes.push('animating-in');
+      classes.push("animating-in");
     } else {
       // Add exit animation based on position
-      if (position.vertical === 'top') {
-        classes.push('animating-out-top');
+      if (position.vertical === "top") {
+        classes.push("animating-out-top");
       } else {
-        classes.push('animating-out-bottom');
+        classes.push("animating-out-bottom");
       }
     }
-    
+
     // Add size classes based on window width
     if (windowSize.width <= 480) {
-      classes.push('size-very-small');
+      classes.push("size-very-small");
     } else if (windowSize.width <= 768) {
-      classes.push('size-small');
+      classes.push("size-small");
     } else {
-      classes.push('size-normal');
+      classes.push("size-normal");
     }
-    
+
     // Add position classes
     classes.push(`position-${position.vertical}-${position.horizontal}`);
-    
+
     // Add hidden class if not visible
     if (!isVisible) {
-      classes.push('hidden');
+      classes.push("hidden");
     }
-    
-    return classes.join(' ');
+
+    return classes.join(" ");
   };
 
   /**
@@ -120,12 +120,12 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
     const triggerSize = 60; // Size of the button
     const gap = 10; // Gap between button and iframe
     const offset = windowSize.width <= 768 ? 16 : 24;
-    
+
     return {
-      '--chat-top-offset': `${offset + triggerSize + gap}px`,
-      '--chat-bottom-offset': `${offset + triggerSize + gap}px`,
-      '--chat-left-offset': `${offset}px`,
-      '--chat-right-offset': `${offset}px`,
+      "--chat-top-offset": `${offset + triggerSize + gap}px`,
+      "--chat-bottom-offset": `${offset + triggerSize + gap}px`,
+      "--chat-left-offset": `${offset}px`,
+      "--chat-right-offset": `${offset}px`,
     } as React.CSSProperties;
   };
 
@@ -141,4 +141,4 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
   );
 };
 
-export default ChatIframe; 
+export default ChatIframe;
