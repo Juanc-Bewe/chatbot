@@ -51,7 +51,7 @@ export const ChatWidget = ({ config }: ChatWidgetProps) => {
       />
 
       <ChatIframe
-        isVisible={isFrameOpen}
+        open={isFrameOpen}
         position={buttonPosition}
       />
     </>

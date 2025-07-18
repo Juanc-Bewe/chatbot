@@ -7,8 +7,8 @@ import "./chat-frame.css";
  * @interface ChatIframeProps
  */
 export interface ChatIframeProps {
-  /** Whether the iframe should be visible */
-  isVisible: boolean;
+  /** Whether the iframe should be open */
+  open: boolean;
   /** Position configuration for the iframe */
   position: {
     vertical: "top" | "bottom";
@@ -18,14 +18,14 @@ export interface ChatIframeProps {
 
 /**
  * Iframe component that displays content from localhost:3070
- * @param props - ChatIframe props containing visibility and position
+ * @param props - ChatIframe props containing open state and position
  * @returns JSX element representing the iframe
  */
 export const ChatIframe: React.FC<ChatIframeProps> = ({
-  isVisible,
+  open,
   position,
 }) => {
-  const [shouldRender, setShouldRender] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [isAnimatingIn, setIsAnimatingIn] = useState(false);
   const [windowSize, setWindowSize] = useState({
     width: window.innerWidth,
@@ -36,25 +36,28 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
    * Effect to handle iframe visibility animations
    */
   useEffect(() => {
-    if (isVisible) {
+    console.log("changed", { open, mounted });
+    if (open) {
+      console.log("enter here is open");
       // Show iframe immediately but in hidden state
-      setShouldRender(true);
+      setMounted(true);
       setIsAnimatingIn(false);
 
       // Start animation after a small delay to ensure DOM is ready
       setTimeout(() => {
         setIsAnimatingIn(true);
       }, 10);
-    } else if (shouldRender) {
+    } else if (mounted) {
+      console.log("enter here mounted");
       // Start exit animation
       setIsAnimatingIn(false);
 
       // Remove from DOM after animation completes
       setTimeout(() => {
-        setShouldRender(false);
+        setMounted(false);
       }, 300); // Match animation duration
     }
-  }, [isVisible, shouldRender]);
+  }, [open, mounted]);
 
   /**
    * Effect to handle window resize for responsive behavior
@@ -71,7 +74,7 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  if (!shouldRender) return null;
+  if (!mounted) return null;
 
   /**
    * Generates CSS class names based on component state
@@ -104,8 +107,8 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
     // Add position classes
     classes.push(`position-${position.vertical}-${position.horizontal}`);
 
-    // Add hidden class if not visible
-    if (!isVisible) {
+    // Add hidden class if not open
+    if (!open) {
       classes.push("hidden");
     }
 
