@@ -8,30 +8,42 @@
   display: flex;
   flex-direction: column;
   z-index: 999;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    sans-serif;
   border: none;
+
+  /* ALWAYS start closed - this is the key fix */
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+
+  /* Smooth transitions */
   transition: all 0.3s ease-in-out;
+}
+
+/* Only show when explicitly open */
+.chat-iframe.open {
+  transform: translateY(0);
+  opacity: 1;
   pointer-events: auto;
 }
 
-.chat-iframe.hidden {
+/* Closed state (explicit for clarity) */
+.chat-iframe.closed {
+  transform: translateY(100%);
+  opacity: 0;
   pointer-events: none;
 }
 
-/* Animation states */
-.chat-iframe.animating-in {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-.chat-iframe.animating-out-top {
+/* Position-specific closed animations */
+.chat-iframe.closed.position-top-left,
+.chat-iframe.closed.position-top-right {
   transform: translateY(-100%);
-  opacity: 0;
 }
 
-.chat-iframe.animating-out-bottom {
+.chat-iframe.closed.position-bottom-left,
+.chat-iframe.closed.position-bottom-right {
   transform: translateY(100%);
-  opacity: 0;
 }
 
 /* Size variants */
@@ -89,4 +101,4 @@
     width: calc(100vw - 24px);
     height: min(450px, 70vh);
   }
-} 
+}

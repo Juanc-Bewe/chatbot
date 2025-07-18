@@ -26,38 +26,41 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
   position,
 }) => {
   const [mounted, setMounted] = useState(false);
-  const [isAnimatingIn, setIsAnimatingIn] = useState(false);
+  const [shouldAnimate, setShouldAnimate] = useState(false);
   const [windowSize, setWindowSize] = useState({
     width: window.innerWidth,
     height: window.innerHeight,
   });
 
   /**
-   * Effect to handle iframe visibility animations
+   * Effect to handle iframe mounting and animation timing
    */
   useEffect(() => {
-    console.log("changed", { open, mounted });
     if (open) {
-      console.log("enter here is open");
-      // Show iframe immediately but in hidden state
+      // Mount immediately when opening
       setMounted(true);
-      setIsAnimatingIn(false);
+      setShouldAnimate(false);
 
-      // Start animation after a small delay to ensure DOM is ready
+      // Start animation after a small delay to ensure DOM is ready and initial state is applied
       setTimeout(() => {
-        setIsAnimatingIn(true);
+        setShouldAnimate(true);
       }, 10);
-    } else if (mounted) {
-      console.log("enter here mounted");
-      // Start exit animation
-      setIsAnimatingIn(false);
-
-      // Remove from DOM after animation completes
-      setTimeout(() => {
-        setMounted(false);
-      }, 300); // Match animation duration
+    } else {
+      // Start exit animation immediately
+      setShouldAnimate(false);
     }
-  }, [open, mounted]);
+  }, [open]);
+
+  /**
+   * Handles transition end events to unmount iframe after exit animation
+   * @param e - Transition event
+   */
+  const handleTransitionEnd = (e: React.TransitionEvent) => {
+    // Only unmount after exit animation completes
+    if (!open && e.propertyName === 'transform') {
+      setMounted(false);
+    }
+  };
 
   /**
    * Effect to handle window resize for responsive behavior
@@ -83,16 +86,11 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
   const getClassNames = (): string => {
     const classes = ["chat-iframe"];
 
-    // Add animation state classes
-    if (isAnimatingIn) {
-      classes.push("animating-in");
+    // Add animation state - only open when both open=true AND shouldAnimate=true
+    if (open && shouldAnimate) {
+      classes.push("open");
     } else {
-      // Add exit animation based on position
-      if (position.vertical === "top") {
-        classes.push("animating-out-top");
-      } else {
-        classes.push("animating-out-bottom");
-      }
+      classes.push("closed");
     }
 
     // Add size classes based on window width
@@ -106,11 +104,6 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
 
     // Add position classes
     classes.push(`position-${position.vertical}-${position.horizontal}`);
-
-    // Add hidden class if not open
-    if (!open) {
-      classes.push("hidden");
-    }
 
     return classes.join(" ");
   };
@@ -137,6 +130,7 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
       src="http://localhost:3070"
       className={getClassNames()}
       style={getCSSProperties()}
+      onTransitionEnd={handleTransitionEnd}
       title="Chat Interface"
       allow="camera; microphone; fullscreen"
       sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
