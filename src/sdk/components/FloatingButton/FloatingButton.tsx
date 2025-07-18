@@ -44,7 +44,7 @@ export const FloatingButton = ({
 }: FloatingButtonProps) => {
   const mode = primary ? 'floating-button--primary' : 'floating-button--secondary';
   const positionClass = `floating-button--${position.vertical}-${position.horizontal}`;
-  
+
   // Create CSS custom property for background color only (no hover color)
   const buttonStyle = backgroundColor ? {
     '--button-bg-color': backgroundColor,
