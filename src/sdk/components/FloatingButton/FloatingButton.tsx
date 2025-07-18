@@ -40,6 +40,7 @@ export const FloatingButton = ({
   ariaLabel = 'Open chat',
   ...props
 }: FloatingButtonProps) => {
+  console.log('backgroundColor', backgroundColor);
   const positionClass = `floating-button--${position.vertical}-${position.horizontal}`;
 
   // Create CSS custom property for background color when provided

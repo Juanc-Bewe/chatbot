@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #e0e0e0;
+  border: 1px solid #333;
   border-radius: 50%;
   cursor: pointer;
   font-family: "Nunito Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -13,9 +13,9 @@
   z-index: 1000;
   user-select: none;
 
-  /* Default styling (previously secondary) */
-  background-color: white;
-  color: #333;
+  /* Default styling (inverted colors) */
+  background-color: black;
+  color: white;
 
   /* Improve icon rendering and transform performance */
   -webkit-font-smoothing: antialiased;
@@ -27,8 +27,26 @@
   transform-origin: center center;
 }
 
+/* Custom background color styling */
+.floating-button--custom {
+  background-color: var(--button-bg-color) !important;
+  color: var(--button-text-color) !important;
+  border: none;
+}
+
 .floating-button:hover {
-  transform: translateZ(0) scale(1.07);
+  transform: translateZ(0) scale(1.05);
+}
+
+/* Default hover styles for non-custom buttons */
+.floating-button:not(.floating-button--custom):hover {
+  background-color: #222;
+  border-color: #555;
+}
+
+/* Custom button hover effect - slightly darken the custom color */
+.floating-button--custom:hover {
+  filter: brightness(0.9);
 }
 
 .floating-button:active {
@@ -45,13 +63,6 @@
 
 .floating-button:focus-visible {
   outline: none;
-}
-
-/* Custom background color styling */
-.floating-button--custom {
-  background-color: var(--button-bg-color);
-  color: var(--button-text-color);
-  border: none;
 }
 
 /* Size variants */

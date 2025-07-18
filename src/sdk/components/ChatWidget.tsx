@@ -44,7 +44,7 @@ export const ChatWidget = ({ config }: ChatWidgetProps) => {
       <FloatingButton
         position={buttonPosition}
         onClick={handleButtonClick}
-        backgroundColor={config.backgroundColor}
+        backgroundColor={config.triggerColor}
         size={config.size}
         icon={<ChatIcon />}
         ariaLabel={isFrameOpen ? "Close chat widget" : "Open chat widget"}

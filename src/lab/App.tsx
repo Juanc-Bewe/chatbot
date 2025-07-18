@@ -156,6 +156,7 @@ function App() {
             <option value="#fd7e14">Orange (#fd7e14)</option>
             <option value="#20c997">Teal (#20c997)</option>
             <option value="#e83e8c">Pink (#e83e8c)</option>
+            <option value="#000000">Black (#000000)</option>
           </select>
           <input
             type="color"
