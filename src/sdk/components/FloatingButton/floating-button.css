@@ -4,42 +4,54 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: none;
+  border: 1px solid #e0e0e0;
   border-radius: 50%;
   cursor: pointer;
-  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: "Nunito Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   transition: all 0.3s ease;
   z-index: 1000;
   user-select: none;
+
+  /* Default styling (previously secondary) */
+  background-color: white;
+  color: #333;
+
+  /* Improve icon rendering and transform performance */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  transform-origin: center center;
 }
 
 .floating-button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  transform: translateZ(0) scale(1.07);
 }
 
 .floating-button:active {
-  transform: scale(0.95);
+  transform: translateZ(0) scale(0.95);
 }
 
 .floating-button:focus {
-  outline: 2px solid #1ea7fd;
-  outline-offset: 2px;
+  outline: none;
 }
 
-/* Primary button styling */
-.floating-button--primary {
-  background-color: var(--button-bg-color, #1ea7fd);
-  color: white;
+.floating-button:focus:not(:focus-visible) {
+  box-shadow: none;
 }
 
-/* Secondary button styling */
-.floating-button--secondary {
-  background-color: white;
-  color: #333;
-  border: 2px solid #e0e0e0;
+.floating-button:focus-visible {
+  outline: none;
+}
+
+/* Custom background color styling */
+.floating-button--custom {
+  background-color: var(--button-bg-color);
+  color: var(--button-text-color);
+  border: none;
 }
 
 /* Size variants */
@@ -88,19 +100,19 @@
   .floating-button--top-right {
     right: 16px;
   }
-  
+
   .floating-button--bottom-left,
   .floating-button--top-left {
     left: 16px;
   }
-  
+
   .floating-button--bottom-right,
   .floating-button--bottom-left {
     bottom: 16px;
   }
-  
+
   .floating-button--top-right,
   .floating-button--top-left {
     top: 16px;
   }
-} 
+}

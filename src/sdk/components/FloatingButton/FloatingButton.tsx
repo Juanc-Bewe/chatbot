@@ -13,8 +13,6 @@ export type FloatingButtonPosition = PositionObject;
 interface FloatingButtonProps {
   /** Position configuration for the floating button */
   position?: PositionObject;
-  /** Whether the button should use primary styling */
-  primary?: boolean;
   /** Custom background color for the button */
   backgroundColor?: string;
   /** Size variant of the button */
@@ -30,24 +28,24 @@ interface FloatingButtonProps {
 /**
  * Floating circular button component with configurable positioning
  * Designed for chat widget triggers and similar floating actions
+ * Uses white background with border by default, or custom background color when provided
  * @param props - FloatingButton component props
  * @returns JSX element representing a floating circular button
  */
 export const FloatingButton = ({
   position = { vertical: 'bottom', horizontal: 'right' },
-  primary = true,
   size = 'medium',
   backgroundColor,
   icon = '💬', // Default chat icon
   ariaLabel = 'Open chat',
   ...props
 }: FloatingButtonProps) => {
-  const mode = primary ? 'floating-button--primary' : 'floating-button--secondary';
   const positionClass = `floating-button--${position.vertical}-${position.horizontal}`;
 
-  // Create CSS custom property for background color only (no hover color)
+  // Create CSS custom property for background color when provided
   const buttonStyle = backgroundColor ? {
     '--button-bg-color': backgroundColor,
+    '--button-text-color': '#fff', // White text when custom background is used
   } as React.CSSProperties : {};
 
   return (
@@ -56,8 +54,8 @@ export const FloatingButton = ({
       className={[
         'floating-button',
         `floating-button--${size}`,
-        mode,
-        positionClass
+        positionClass,
+        backgroundColor ? 'floating-button--custom' : ''
       ].filter(Boolean).join(' ')}
       style={buttonStyle}
       aria-label={ariaLabel}
