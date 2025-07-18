@@ -20,4 +20,4 @@ export const forceReinit = (initFunction: (config: any) => void, config: any): v
   const { cleanup } = require('./cleanup');
   cleanup();
   initFunction(config);
-}; 
+};

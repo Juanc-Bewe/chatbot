@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { debugState, destroy, getState, hide, init, show } from '../sdk';
+import React, { useState, useEffect } from 'react';
+import { debugState, destroy, getState, hide, init, show, open, close, toggle } from '../sdk';
 import type { Position } from '../sdk/types/config';
 
 // React lab/harness for development and testing SDK
@@ -14,6 +14,29 @@ function App() {
     const timestamp = new Date().toLocaleTimeString();
     setLogs((prev) => [...prev, `${timestamp}: ${message}`]);
   };
+
+  // Event listeners for chat events
+  useEffect(() => {
+    const handleChatOpened = (event: Event) => {
+      const customEvent = event as CustomEvent;
+      addLog(`🔥 EVENT: chat:opened - ${JSON.stringify(customEvent.detail)}`);
+    };
+
+    const handleChatClosed = (event: Event) => {
+      const customEvent = event as CustomEvent;
+      addLog(`🔥 EVENT: chat:closed - ${JSON.stringify(customEvent.detail)}`);
+    };
+
+    // Add event listeners
+    document.addEventListener('chat:opened', handleChatOpened);
+    document.addEventListener('chat:closed', handleChatClosed);
+
+    // Cleanup
+    return () => {
+      document.removeEventListener('chat:opened', handleChatOpened);
+      document.removeEventListener('chat:closed', handleChatClosed);
+    };
+  }, []);
 
   // Main SDK functions
   const handleInit = (triggerColor?: string, position?: any) => {
@@ -38,6 +61,22 @@ function App() {
   const handleHide = () => {
     addLog('Calling hide()');
     hide();
+  };
+
+  // New SDK methods with events
+  const handleOpen = () => {
+    addLog('Calling open() - should dispatch events');
+    open();
+  };
+
+  const handleClose = () => {
+    addLog('Calling close() - should dispatch events');
+    close();
+  };
+
+  const handleToggle = () => {
+    addLog('Calling toggle() - should dispatch events');
+    toggle();
   };
 
   const handleDestroy = () => {
@@ -109,25 +148,50 @@ function App() {
       <h1 style={titleStyle}>Chat SDK Lab</h1>
       <p style={subtitleStyle}>Development harness for testing SDK functions and behaviors</p>
 
-      {/* Main SDK Functions */}
+      {/* SDK Lifecycle */}
       <div style={sectionStyle}>
-        <h2 style={sectionTitleStyle}>Main SDK Functions</h2>
-        <div style={buttonGridStyle}>
+        <h2 style={sectionTitleStyle}>SDK Lifecycle</h2>
+        <div style={{...buttonGridStyle, gridTemplateColumns: 'repeat(2, 1fr)'}}>
           <button type="button" onClick={() => handleInit()} style={primaryButtonStyle}>
-            Initialize
+            Initialize SDK
           </button>
+          <button type="button" onClick={handleDestroy} style={destructiveButtonStyle}>
+            Destroy SDK
+          </button>
+        </div>
+      </div>
+
+      {/* Frame Control (Events) */}
+      <div style={sectionStyle}>
+        <h2 style={sectionTitleStyle}>Frame Control (Events)</h2>
+        <p style={helpTextStyle}>
+          These methods dispatch events that external code can listen to. Same behavior as user clicks.
+        </p>
+        <div style={{...buttonGridStyle, gridTemplateColumns: 'repeat(3, 1fr)'}}>
+          <button type="button" onClick={handleOpen} style={secondaryButtonStyle}>
+            Open Frame
+          </button>
+          <button type="button" onClick={handleClose} style={secondaryButtonStyle}>
+            Close Frame
+          </button>
+          <button type="button" onClick={handleToggle} style={primaryButtonStyle}>
+            Toggle Frame
+          </button>
+        </div>
+      </div>
+
+      {/* Legacy Widget Visibility */}
+      <div style={sectionStyle}>
+        <h2 style={sectionTitleStyle}>Legacy Widget Visibility</h2>
+        <p style={helpTextStyle}>
+          Direct CSS display manipulation. No events dispatched.
+        </p>
+        <div style={{...buttonGridStyle, gridTemplateColumns: 'repeat(2, 1fr)'}}>
           <button type="button" onClick={handleShow} style={secondaryButtonStyle}>
-            Show Widget
+            Show Widget (CSS)
           </button>
           <button type="button" onClick={handleHide} style={secondaryButtonStyle}>
-            Hide Widget
-          </button>
-          <button
-            type="button"
-            onClick={handleDestroy}
-            style={destructiveButtonStyle}
-          >
-            Destroy Widget
+            Hide Widget (CSS)
           </button>
         </div>
       </div>
