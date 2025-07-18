@@ -1,0 +1,92 @@
+/* ChatFrame Styles */
+
+.chat-iframe {
+  position: fixed;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  z-index: 999;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
+  border: none;
+  transition: all 0.3s ease-in-out;
+  pointer-events: auto;
+}
+
+.chat-iframe.hidden {
+  pointer-events: none;
+}
+
+/* Animation states */
+.chat-iframe.animating-in {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.chat-iframe.animating-out-top {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.chat-iframe.animating-out-bottom {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+/* Size variants */
+.chat-iframe.size-very-small {
+  width: calc(100vw - 24px);
+  height: min(450px, 70vh);
+}
+
+.chat-iframe.size-small {
+  width: min(350px, calc(100vw - 32px));
+  height: 500px;
+}
+
+.chat-iframe.size-normal {
+  width: 400px;
+  height: 600px;
+}
+
+/* Position variants */
+.chat-iframe.position-bottom-right {
+  bottom: var(--chat-bottom-offset);
+  right: var(--chat-right-offset);
+}
+
+.chat-iframe.position-bottom-left {
+  bottom: var(--chat-bottom-offset);
+  left: var(--chat-left-offset);
+}
+
+.chat-iframe.position-top-right {
+  top: var(--chat-top-offset);
+  right: var(--chat-right-offset);
+}
+
+.chat-iframe.position-top-left {
+  top: var(--chat-top-offset);
+  left: var(--chat-left-offset);
+}
+
+/* Responsive breakpoints */
+@media (max-width: 768px) {
+  .chat-iframe {
+    --chat-offset: 16px;
+  }
+}
+
+@media (min-width: 769px) {
+  .chat-iframe {
+    --chat-offset: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-iframe.size-very-small {
+    width: calc(100vw - 24px);
+    height: min(450px, 70vh);
+  }
+} 

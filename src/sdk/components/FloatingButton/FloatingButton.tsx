@@ -1,16 +1,16 @@
-import './button.css';
-import type { PositionObject } from '../types/config';
+import './floating-button.css';
+import type { PositionObject } from '../../types/config';
 
 /**
  * Position configuration for the floating button
  * @deprecated Use PositionObject from '../types/config' instead
  */
-export type ButtonPosition = PositionObject;
+export type FloatingButtonPosition = PositionObject;
 
 /**
  * Props interface for the FloatingButton component
  */
-interface ButtonProps {
+interface FloatingButtonProps {
   /** Position configuration for the floating button */
   position?: PositionObject;
   /** Whether the button should use primary styling */
@@ -30,10 +30,10 @@ interface ButtonProps {
 /**
  * Floating circular button component with configurable positioning
  * Designed for chat widget triggers and similar floating actions
- * @param props - Button component props
+ * @param props - FloatingButton component props
  * @returns JSX element representing a floating circular button
  */
-export const Button = ({
+export const FloatingButton = ({
   position = { vertical: 'bottom', horizontal: 'right' },
   primary = true,
   size = 'medium',
@@ -41,7 +41,7 @@ export const Button = ({
   icon = '💬', // Default chat icon
   ariaLabel = 'Open chat',
   ...props
-}: ButtonProps) => {
+}: FloatingButtonProps) => {
   const mode = primary ? 'floating-button--primary' : 'floating-button--secondary';
   const positionClass = `floating-button--${position.vertical}-${position.horizontal}`;
   

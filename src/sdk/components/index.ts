@@ -1,2 +1,2 @@
-export { Button, type ButtonPosition } from './Button';
+export { FloatingButton, type FloatingButtonPosition } from './FloatingButton';
 export { ChatWidget } from './ChatWidget';
