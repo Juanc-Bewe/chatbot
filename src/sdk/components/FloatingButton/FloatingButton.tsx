@@ -36,7 +36,7 @@ export const FloatingButton = ({
   position = { vertical: 'bottom', horizontal: 'right' },
   size = 'medium',
   backgroundColor,
-  icon = '💬', // Default chat icon
+  icon, // Default chat icon
   ariaLabel = 'Open chat',
   ...props
 }: FloatingButtonProps) => {

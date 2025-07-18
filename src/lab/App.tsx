@@ -24,6 +24,7 @@ function App() {
       apiKey: 'test-api-key',
       triggerColor: colorToUse,
       position: positionToUse,
+      triggerIconUrl: 'https://backend.chatbase.co/storage/v1/object/public/chat-icons/93b44bf6-8611-48c4-8e85-5f162c751029/ed7JBjsPhhOF5jQEeiNWf.webp',
     });
     updateStateInfo();
   };

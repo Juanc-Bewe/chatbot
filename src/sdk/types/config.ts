@@ -58,6 +58,8 @@ export interface SDKConfig {
   apiKey?: string;
   /** Color of the chat widget trigger button (CSS color value: hex, rgb, hsl, or named color) */
   triggerColor?: string;
+  /** URL for a custom trigger button icon image. If not provided, the default SVG icon will be used */
+  triggerIconUrl?: string;
   /**
    * Position of the chat widget on the screen
    * Supports both object format for flexibility and string format for convenience

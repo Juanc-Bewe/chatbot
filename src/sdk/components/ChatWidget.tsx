@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { ChatIframe } from './ChatFrame';
-import { ChatIcon} from './ChatIcon';
-import type { ChatWidgetProps } from '../types';
-import { FloatingButton } from './FloatingButton';
-import { PositionUtils } from '../utils';
+import { useState } from "react";
+import { ChatIframe } from "./ChatFrame";
+import type { ChatWidgetProps } from "../types";
+import { FloatingButton } from "./FloatingButton";
+import { PositionUtils } from "../utils";
+import { useIconRenderer } from "../hooks";
 
 /**
  * Main chat widget component that manages the floating button and chat frame
@@ -17,19 +17,22 @@ export const ChatWidget = ({ config }: ChatWidgetProps) => {
 
   // Set default configuration values
   const defaultConfig = {
-    position: { vertical: 'bottom', horizontal: 'right' },
+    position: { vertical: "bottom", horizontal: "right" },
     isVisible: true,
     ...config,
   };
+
+  // Use custom hook for icon rendering
+  const icon = useIconRenderer(config.triggerIconUrl);
 
   /**
    * Handles button click events for the chat widget
    * Toggles the chat frame visibility when the floating button is clicked
    */
   const handleButtonClick = (): void => {
-    console.log('Chat button clicked!');
-    setIsFrameOpen(prevState => !prevState);
-    console.log(`Chat frame ${!isFrameOpen ? 'opened' : 'closed'}`);
+    console.log("Chat button clicked!");
+    setIsFrameOpen((prevState) => !prevState);
+    console.log(`Chat frame ${!isFrameOpen ? "opened" : "closed"}`);
   };
 
   // Normalize position configuration for consistent positioning
@@ -46,14 +49,11 @@ export const ChatWidget = ({ config }: ChatWidgetProps) => {
         onClick={handleButtonClick}
         backgroundColor={config.triggerColor}
         size={config.size}
-        icon={<ChatIcon />}
+        icon={icon}
         ariaLabel={isFrameOpen ? "Close chat widget" : "Open chat widget"}
       />
 
-      <ChatIframe
-        open={isFrameOpen}
-        position={buttonPosition}
-      />
+      <ChatIframe open={isFrameOpen} position={buttonPosition} />
     </>
   );
 };
