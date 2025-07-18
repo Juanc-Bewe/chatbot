@@ -6,7 +6,7 @@ import type React from 'react';
  * @returns JSX element representing a chat icon
  */
 export const ChatIcon: React.FC<{ size?: number; color?: string }> = ({ 
-  size = 24,
+  size = 26,
   color = 'currentColor'
 }) => (
   <svg
