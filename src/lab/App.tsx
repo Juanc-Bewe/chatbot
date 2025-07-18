@@ -7,7 +7,7 @@ function App() {
   const [logs, setLogs] = useState<string[]>([]);
   const [stateInfo, setStateInfo] = useState<any>(null);
   const [selectedPosition, setSelectedPosition] = useState<string>('bottom-right');
-  const [selectedColor, setSelectedColor] = useState<string>('#007bff');
+  const [selectedColor, setSelectedColor] = useState<string>("");
 
   const addLog = (message: string) => {
     const timestamp = new Date().toLocaleTimeString();
@@ -18,7 +18,7 @@ function App() {
   const handleInit = (triggerColor?: string, position?: any) => {
     const colorToUse = triggerColor || selectedColor;
     const positionToUse = position || getPositionFromSelect(selectedPosition);
-  
+
     addLog(`Calling init() with ${colorToUse} trigger color and ${JSON.stringify(positionToUse)} position`);
     init({
       apiKey: 'test-api-key',
@@ -145,9 +145,15 @@ function App() {
           <select
             id="color-select"
             value={selectedColor}
-            onChange={(e) => setSelectedColor(e.target.value)}
+            onChange={(e) => {
+              setSelectedColor(e.target.value);
+              if (e.target.value === 'default') {
+                setSelectedColor("");
+              }
+            }}
             style={selectStyle}
           >
+            <option value="default">Default</option>
             <option value="#007bff">Blue (#007bff)</option>
             <option value="#28a745">Green (#28a745)</option>
             <option value="#dc3545">Red (#dc3545)</option>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChatIframe } from './ChatFrame';
-import { ChatIcon } from './ChatIcon';
+import { ChatIcon} from './ChatIcon';
 import type { ChatWidgetProps } from '../types';
 import { FloatingButton } from './FloatingButton';
 import { PositionUtils } from '../utils';
