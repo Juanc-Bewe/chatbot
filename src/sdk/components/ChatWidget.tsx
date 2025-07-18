@@ -3,7 +3,6 @@ import { ChatIframe } from "./ChatFrame";
 import type { ChatWidgetProps } from "../types";
 import { FloatingButton } from "./FloatingButton";
 import { PositionUtils } from "../utils";
-import { useIconRenderer } from "../hooks";
 
 /**
  * Main chat widget component that manages the floating button and chat frame
@@ -21,9 +20,6 @@ export const ChatWidget = ({ config }: ChatWidgetProps) => {
     isVisible: true,
     ...config,
   };
-
-  // Use custom hook for icon rendering
-  const icon = useIconRenderer(config.triggerIconUrl);
 
   /**
    * Handles button click events for the chat widget
@@ -49,7 +45,7 @@ export const ChatWidget = ({ config }: ChatWidgetProps) => {
         onClick={handleButtonClick}
         backgroundColor={config.triggerColor}
         size={config.size}
-        icon={icon}
+        iconUrl={config.triggerIconUrl}
         ariaLabel={isFrameOpen ? "Close chat widget" : "Open chat widget"}
       />
 

@@ -11,6 +11,27 @@ test('The floating button should have correct background color', async () => {
   });
 });
 
+test('FloatingButton should render default icon when no iconUrl is provided', () => {
+  render(<FloatingButton ariaLabel="Default Icon Button" />);
+  
+  // Should NOT have an img element (custom icon)
+  const customImage = screen.queryByAltText('Chat');
+  expect(customImage).not.toBeInTheDocument();
+  
+  // Should have the default chat icon (button should still exist)
+  const button = screen.getByLabelText('Default Icon Button');
+  expect(button).toBeInTheDocument();
+});
+
+test('FloatingButton should render custom image when iconUrl is provided', () => {
+  render(<FloatingButton iconUrl="https://example.com/icon.png" ariaLabel="Custom Icon Button" />);
+  
+  // Should have an img element with the custom URL
+  const customImage = screen.getByAltText('Chat');
+  expect(customImage).toBeInTheDocument();
+  expect(customImage).toHaveAttribute('src', 'https://example.com/icon.png');
+});
+
 test('ChatWidget floating button click should toggle frame visibility', () => {
   const mockConfig = {
     position: { vertical: 'bottom' as const, horizontal: 'right' as const },

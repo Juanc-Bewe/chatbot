@@ -1,20 +1,23 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { ChatIcon } from "../components/ChatIcon";
 
 /**
- * Custom hook for managing chat widget icon rendering
- * Handles both custom image URLs and fallback to default icon
- * @param triggerIconUrl - Optional URL for custom trigger icon
- * @returns React node representing the appropriate icon
+ * Props interface for the IconRenderer component
  */
-export const useIconRenderer = (triggerIconUrl?: string): React.ReactNode => {
+interface IconRendererProps {
+  /** Optional URL for custom trigger icon */
+  triggerIconUrl?: string;
+}
+
+/**
+ * Utility component for rendering chat widget icons
+ * Handles custom image URLs with fallback to default icon
+ * @param props - Icon renderer props
+ * @returns JSX element representing the appropriate icon
+ */
+export const IconRenderer = ({ triggerIconUrl }: IconRendererProps) => {
   // State to track if custom icon failed to load
   const [iconLoadError, setIconLoadError] = useState(false);
-
-  // Reset icon error state when triggerIconUrl changes
-  useEffect(() => {
-    setIconLoadError(false);
-  }, [triggerIconUrl]);
 
   // Return custom image if URL provided and no error, otherwise default icon
   if (triggerIconUrl && !iconLoadError) {

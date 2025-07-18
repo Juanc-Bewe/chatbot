@@ -1,5 +1,6 @@
 import './floating-button.css';
 import type { PositionObject } from '../../types/config';
+import { IconRenderer } from '../../utils';
 
 /**
  * Position configuration for the floating button
@@ -17,8 +18,8 @@ interface FloatingButtonProps {
   backgroundColor?: string;
   /** Size variant of the button */
   size?: 'small' | 'medium' | 'large';
-  /** Icon content to display in the button (SVG, emoji, or text) */
-  icon?: React.ReactNode;
+  /** URL for custom icon image. If not provided, default ChatIcon will be used */
+  iconUrl?: string;
   /** Accessibility label for screen readers */
   ariaLabel?: string;
   /** Click event handler function */
@@ -36,7 +37,7 @@ export const FloatingButton = ({
   position = { vertical: 'bottom', horizontal: 'right' },
   size = 'medium',
   backgroundColor,
-  icon, // Default chat icon
+  iconUrl,
   ariaLabel = 'Open chat',
   ...props
 }: FloatingButtonProps) => {
@@ -48,6 +49,9 @@ export const FloatingButton = ({
     '--button-bg-color': backgroundColor,
     '--button-text-color': '#fff', // White text when custom background is used
   } as React.CSSProperties : {};
+
+  // Use IconRenderer to handle both custom images and default icon
+  const buttonIcon = <IconRenderer triggerIconUrl={iconUrl} />;
 
   return (
     <button
@@ -62,7 +66,7 @@ export const FloatingButton = ({
       aria-label={ariaLabel}
       {...props}
     >
-      {icon}
+      {buttonIcon}
     </button>
   );
 };

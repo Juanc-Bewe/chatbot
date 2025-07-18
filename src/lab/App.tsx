@@ -8,6 +8,7 @@ function App() {
   const [stateInfo, setStateInfo] = useState<any>(null);
   const [selectedPosition, setSelectedPosition] = useState<string>('bottom-right');
   const [selectedColor, setSelectedColor] = useState<string>("");
+  const [iconUrl, setIconUrl] = useState<string>("");
 
   const addLog = (message: string) => {
     const timestamp = new Date().toLocaleTimeString();
@@ -19,12 +20,12 @@ function App() {
     const colorToUse = triggerColor || selectedColor;
     const positionToUse = position || getPositionFromSelect(selectedPosition);
 
-    addLog(`Calling init() with ${colorToUse} trigger color and ${JSON.stringify(positionToUse)} position`);
+    addLog(`Calling init() with ${colorToUse} trigger color, ${JSON.stringify(positionToUse)} position${iconUrl ? `, and custom icon: ${iconUrl}` : ''}`);
     init({
       apiKey: 'test-api-key',
-      triggerColor: colorToUse,
+      ...(colorToUse && { triggerColor: colorToUse }),
       position: positionToUse,
-      triggerIconUrl: 'https://backend.chatbase.co/storage/v1/object/public/chat-icons/93b44bf6-8611-48c4-8e85-5f162c751029/ed7JBjsPhhOF5jQEeiNWf.webp',
+      ...(iconUrl && { triggerIconUrl: iconUrl }),
     });
     updateStateInfo();
   };
@@ -167,7 +168,7 @@ function App() {
           </select>
           <input
             type="color"
-            value={selectedColor}
+            value={selectedColor || "#000000"}
             onChange={(e) => setSelectedColor(e.target.value)}
             style={colorInputStyle}
             title="Pick custom color"
@@ -191,6 +192,21 @@ function App() {
             <option value="bottom-right">Bottom Right</option>
             <option value="object-format">Object Format</option>
           </select>
+        </div>
+
+        {/* Icon URL Input */}
+        <div style={configRowStyle}>
+          <label htmlFor="icon-url-input" style={labelStyle}>
+            Custom Icon URL (optional):
+          </label>
+          <input
+            type="url"
+            id="icon-url-input"
+            value={iconUrl}
+            onChange={(e) => setIconUrl(e.target.value)}
+            style={inputStyle}
+            placeholder="https://example.com/icon.png"
+          />
         </div>
 
         {/* Apply Changes Button */}
@@ -218,12 +234,12 @@ function App() {
       </div>
 
       {/* State Information */}
-      {stateInfo && (
-        <div style={stateInfoStyle}>
-          <h3 style={sectionTitleStyle}>Current SDK State</h3>
-          <pre style={preStyle}>{JSON.stringify(stateInfo, null, 2)}</pre>
-        </div>
-      )}
+      {/*{stateInfo && (
+        // <div style={stateInfoStyle}>
+        //   <h3 style={sectionTitleStyle}>Current SDK State</h3>
+        //   <pre style={preStyle}>{JSON.stringify(stateInfo, null, 2)}</pre>
+        // </div>
+      // )}
 
       {/* Logs */}
       <div style={sectionStyle}>
@@ -374,6 +390,17 @@ const colorInputStyle = {
   border: '1px solid #e4e4e7',
   borderRadius: '6px',
   cursor: 'pointer',
+  outline: 'none',
+};
+
+const inputStyle = {
+  padding: '8px 12px',
+  fontSize: '14px',
+  borderRadius: '6px',
+  border: '1px solid #e4e4e7',
+  backgroundColor: '#ffffff',
+  color: '#09090b',
+  minWidth: '300px',
   outline: 'none',
 };
 
