@@ -5,4 +5,4 @@
 
 export * from './visibility';
 export * from './cleanup';
-export * from './status'; 
+export * from './status';

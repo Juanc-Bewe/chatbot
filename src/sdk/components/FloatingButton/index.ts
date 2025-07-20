@@ -1,1 +1,1 @@
-export { FloatingButton, type FloatingButtonPosition } from './FloatingButton'; 
+export { FloatingButton, type FloatingButtonPosition } from './FloatingButton';

@@ -21,11 +21,7 @@ export interface PositionObject {
 /**
  * Predefined position shortcuts for common placement scenarios
  */
-export type PositionShortcut = 
-  | 'bottom-right'
-  | 'bottom-left'
-  | 'top-right'
-  | 'top-left';
+export type PositionShortcut = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
 
 /**
  * Complete position configuration type supporting both object and string formats
@@ -44,7 +40,7 @@ export type Position = PositionObject | PositionShortcut;
  *     horizontal: 'right'
  *   }
  * };
- * 
+ *
  * // Or use convenient string format
  * const configAlt: SDKConfig = {
  *   apiKey: 'your-api-key',
@@ -77,5 +73,3 @@ export interface SDKConfig {
   // biome-ignore lint/suspicious/noExplicitAny: <>
   [key: string]: any;
 }
-
-

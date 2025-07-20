@@ -1,6 +1,6 @@
-import type React from "react";
-import { useState, useEffect } from "react";
-import "./chat-frame.css";
+import type React from 'react';
+import { useState, useEffect } from 'react';
+import './chat-frame.css';
 
 /**
  * Props interface for the ChatIframe component
@@ -11,8 +11,8 @@ export interface ChatIframeProps {
   open: boolean;
   /** Position configuration for the iframe */
   position: {
-    vertical: "top" | "bottom";
-    horizontal: "left" | "right";
+    vertical: 'top' | 'bottom';
+    horizontal: 'left' | 'right';
   };
 }
 
@@ -21,10 +21,7 @@ export interface ChatIframeProps {
  * @param props - ChatIframe props containing open state and position
  * @returns JSX element representing the iframe
  */
-export const ChatIframe: React.FC<ChatIframeProps> = ({
-  open,
-  position,
-}) => {
+export const ChatIframe: React.FC<ChatIframeProps> = ({ open, position }) => {
   const [mounted, setMounted] = useState(false);
   const [shouldAnimate, setShouldAnimate] = useState(false);
   const [windowSize, setWindowSize] = useState({
@@ -73,8 +70,8 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
       });
     };
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   if (!mounted) return null;
@@ -84,28 +81,28 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
    * @returns String of CSS class names
    */
   const getClassNames = (): string => {
-    const classes = ["chat-iframe"];
+    const classes = ['chat-iframe'];
 
     // Add animation state - only open when both open=true AND shouldAnimate=true
     if (open && shouldAnimate) {
-      classes.push("open");
+      classes.push('open');
     } else {
-      classes.push("closed");
+      classes.push('closed');
     }
 
     // Add size classes based on window width
     if (windowSize.width <= 480) {
-      classes.push("size-very-small");
+      classes.push('size-very-small');
     } else if (windowSize.width <= 768) {
-      classes.push("size-small");
+      classes.push('size-small');
     } else {
-      classes.push("size-normal");
+      classes.push('size-normal');
     }
 
     // Add position classes
     classes.push(`position-${position.vertical}-${position.horizontal}`);
 
-    return classes.join(" ");
+    return classes.join(' ');
   };
 
   /**
@@ -118,10 +115,10 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({
     const offset = windowSize.width <= 768 ? 16 : 24;
 
     return {
-      "--chat-top-offset": `${offset + triggerSize + gap}px`,
-      "--chat-bottom-offset": `${offset + triggerSize + gap}px`,
-      "--chat-left-offset": `${offset}px`,
-      "--chat-right-offset": `${offset}px`,
+      '--chat-top-offset': `${offset + triggerSize + gap}px`,
+      '--chat-bottom-offset': `${offset + triggerSize + gap}px`,
+      '--chat-left-offset': `${offset}px`,
+      '--chat-right-offset': `${offset}px`,
     } as React.CSSProperties;
   };
 

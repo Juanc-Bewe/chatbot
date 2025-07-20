@@ -45,10 +45,12 @@ export const FloatingButton = ({
   const positionClass = `floating-button--${position.vertical}-${position.horizontal}`;
 
   // Create CSS custom property for background color when provided
-  const buttonStyle = backgroundColor ? {
-    '--button-bg-color': backgroundColor,
-    '--button-text-color': '#fff', // White text when custom background is used
-  } as React.CSSProperties : {};
+  const buttonStyle = backgroundColor
+    ? ({
+        '--button-bg-color': backgroundColor,
+        '--button-text-color': '#fff', // White text when custom background is used
+      } as React.CSSProperties)
+    : {};
 
   // Use IconRenderer to handle both custom images and default icon
   const buttonIcon = <IconRenderer triggerIconUrl={iconUrl} />;
@@ -60,8 +62,10 @@ export const FloatingButton = ({
         'floating-button',
         `floating-button--${size}`,
         positionClass,
-        backgroundColor ? 'floating-button--custom' : ''
-      ].filter(Boolean).join(' ')}
+        backgroundColor ? 'floating-button--custom' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
       style={buttonStyle}
       aria-label={ariaLabel}
       {...props}

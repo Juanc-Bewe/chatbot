@@ -1,2 +1,2 @@
-export * from "./config";
-export * from "./widget";
+export * from './config';
+export * from './widget';

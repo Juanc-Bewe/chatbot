@@ -66,10 +66,12 @@ const attachToWindow = (): void => {
   }
 
   // Dynamically import all SDK functions to avoid circular dependencies
-  import('../index').then((sdk) => {
-    (window as any).chatSdk = sdk;
-    console.log('SDK attached to window.chatSdk (ESM/CJS build)');
-  }).catch((error) => {
-    console.warn('Failed to attach SDK to window:', error);
-  });
+  import('../index')
+    .then((sdk) => {
+      (window as any).chatSdk = sdk;
+      console.log('SDK attached to window.chatSdk (ESM/CJS build)');
+    })
+    .catch((error) => {
+      console.warn('Failed to attach SDK to window:', error);
+    });
 };

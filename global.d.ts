@@ -3,7 +3,7 @@
  * This file extends the global Window interface and provides global variable declarations
  */
 
-import type { SDKConfig } from "./src/sdk/types/config";
+import type { SDKConfig } from './src/sdk/types/config';
 
 // Window interface extension for chatSdk
 declare global {
@@ -32,7 +32,7 @@ declare global {
   }
 
   // Global namespace for broader compatibility
-  var chatSdk: Window["chatSdk"];
+  var chatSdk: Window['chatSdk'];
 }
 
-export {}; // Make this file a module to avoid global scope pollution 
+export {}; // Make this file a module to avoid global scope pollution

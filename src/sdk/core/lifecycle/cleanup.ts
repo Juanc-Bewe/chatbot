@@ -37,4 +37,4 @@ export const cleanup = (): void => {
   });
 
   console.log('SDK cleaned up');
-}; 
+};

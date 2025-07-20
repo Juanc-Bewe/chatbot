@@ -89,5 +89,5 @@ export const PositionUtils = {
     }
 
     return false;
-  }
+  },
 } as const;

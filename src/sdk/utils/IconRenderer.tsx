@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ChatIcon } from "../components/ChatIcon";
+import { useState } from 'react';
+import { ChatIcon } from '../components/ChatIcon';
 
 /**
  * Props interface for the IconRenderer component
@@ -26,16 +26,14 @@ export const IconRenderer = ({ triggerIconUrl }: IconRendererProps) => {
         src={triggerIconUrl}
         alt="Chat"
         style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "contain",
-          maxWidth: "30px",
-          maxHeight: "30px",
+          width: '100%',
+          height: '100%',
+          objectFit: 'contain',
+          maxWidth: '30px',
+          maxHeight: '30px',
         }}
         onError={() => {
-          console.warn(
-            "Failed to load custom trigger icon, falling back to default icon"
-          );
+          console.warn('Failed to load custom trigger icon, falling back to default icon');
           setIconLoadError(true);
         }}
       />

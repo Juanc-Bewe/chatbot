@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
-import { ChatIframe } from "./ChatFrame";
-import type { ChatWidgetProps } from "../types";
-import { FloatingButton } from "./FloatingButton";
-import { PositionUtils } from "../utils";
+import { useState, useEffect } from 'react';
+import { ChatIframe } from './ChatFrame';
+import type { ChatWidgetProps } from '../types';
+import { FloatingButton } from './FloatingButton';
+import { PositionUtils } from '../utils';
 
 /**
  * Dispatches a user-facing chat event
@@ -14,8 +14,8 @@ const dispatchChatEvent = (eventType: string, isOpen: boolean): void => {
     detail: {
       isOpen,
       timestamp: Date.now(),
-      widgetId: 'chatsdk-container'
-    }
+      widgetId: 'chatsdk-container',
+    },
   });
   document.dispatchEvent(event);
   console.log(`🔥 Event dispatched: ${eventType}`, { isOpen });
@@ -36,20 +36,20 @@ export const ChatWidget = ({ config }: ChatWidgetProps) => {
     const handleSDKOpen = (): void => {
       setIsFrameOpen(true);
       dispatchChatEvent('chat:opened', true);
-      console.log("Chat frame opened via SDK");
+      console.log('Chat frame opened via SDK');
     };
 
     const handleSDKClose = (): void => {
       setIsFrameOpen(false);
       dispatchChatEvent('chat:closed', false);
-      console.log("Chat frame closed via SDK");
+      console.log('Chat frame closed via SDK');
     };
 
     const handleSDKToggle = (): void => {
       setIsFrameOpen((prevState) => {
         const newState = !prevState;
         dispatchChatEvent(newState ? 'chat:opened' : 'chat:closed', newState);
-        console.log(`Chat frame toggled via SDK: ${newState ? "opened" : "closed"}`);
+        console.log(`Chat frame toggled via SDK: ${newState ? 'opened' : 'closed'}`);
         return newState;
       });
     };
@@ -68,7 +68,7 @@ export const ChatWidget = ({ config }: ChatWidgetProps) => {
 
   // Set default configuration values
   const defaultConfig = {
-    position: { vertical: "bottom", horizontal: "right" },
+    position: { vertical: 'bottom', horizontal: 'right' },
     isVisible: true,
     ...config,
   };
@@ -78,11 +78,11 @@ export const ChatWidget = ({ config }: ChatWidgetProps) => {
    * Toggles the chat frame visibility and dispatches user-facing events
    */
   const handleButtonClick = (): void => {
-    console.log("Chat button clicked!");
+    console.log('Chat button clicked!');
     setIsFrameOpen((prevState) => {
       const newState = !prevState;
       dispatchChatEvent(newState ? 'chat:opened' : 'chat:closed', newState);
-      console.log(`Chat frame ${newState ? "opened" : "closed"}`);
+      console.log(`Chat frame ${newState ? 'opened' : 'closed'}`);
       return newState;
     });
   };
@@ -102,7 +102,7 @@ export const ChatWidget = ({ config }: ChatWidgetProps) => {
         backgroundColor={config.triggerColor}
         size={config.size}
         iconUrl={config.triggerIconUrl}
-        ariaLabel={isFrameOpen ? "Close chat widget" : "Open chat widget"}
+        ariaLabel={isFrameOpen ? 'Close chat widget' : 'Open chat widget'}
       />
 
       <ChatIframe open={isFrameOpen} position={buttonPosition} />

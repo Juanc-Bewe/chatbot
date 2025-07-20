@@ -12,7 +12,7 @@ export const open = (): void => {
   }
 
   const event = new CustomEvent('chatsdk:open', {
-    detail: { timestamp: Date.now() }
+    detail: { timestamp: Date.now() },
   });
   document.dispatchEvent(event);
   console.log('📱 SDK open() called - event dispatched');
@@ -30,7 +30,7 @@ export const close = (): void => {
   }
 
   const event = new CustomEvent('chatsdk:close', {
-    detail: { timestamp: Date.now() }
+    detail: { timestamp: Date.now() },
   });
   document.dispatchEvent(event);
   console.log('📱 SDK close() called - event dispatched');
@@ -48,7 +48,7 @@ export const toggle = (): void => {
   }
 
   const event = new CustomEvent('chatsdk:toggle', {
-    detail: { timestamp: Date.now() }
+    detail: { timestamp: Date.now() },
   });
   document.dispatchEvent(event);
   console.log('📱 SDK toggle() called - event dispatched');
