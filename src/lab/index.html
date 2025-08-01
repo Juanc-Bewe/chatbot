@@ -104,7 +104,7 @@
        */
       function initializeChatWidget() {
         try {
-          if (!window.chatsdk) {
+          if (!window.chatSdk) {
             updateStatus(
               "SDK not loaded yet. Please wait and try again.",
               "error"
@@ -118,11 +118,10 @@
           }
 
           // Initialize the SDK
-          window.chatsdk.init({
+          window.chatSdk.init({
             apiKey: "demo-api-key-" + Date.now(),
             theme: currentTheme,
             position: "bottom-right",
-            position: "top-left",
           });
 
           isWidgetInitialized = true;
@@ -148,8 +147,8 @@
           }
 
           // Check if destroy function exists
-          if (window.chatsdk && window.chatsdk.destroy) {
-            window.chatsdk.destroy();
+          if (window.chatSdk && window.chatSdk.destroy) {
+            window.chatSdk.destroy();
           } else {
             // Manual cleanup if destroy function doesn't exist
             const container = document.getElementById("chatsdk-container");

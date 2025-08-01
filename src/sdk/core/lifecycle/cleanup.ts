@@ -1,8 +1,8 @@
-import { container, root, updateState } from '../state';
+import { container, updateState } from '../state';
 
 /**
- * Completely destroys the chat widget by unmounting the React component,
- * removing the container from DOM, and resetting the SDK state
+ * Completely destroys the chat widget by removing the container from DOM
+ * and resetting the SDK state
  * @returns void
  */
 export const destroy = (): void => {
@@ -14,17 +14,12 @@ export const destroy = (): void => {
 };
 
 /**
- * Cleans up the SDK instance by unmounting React components and removing DOM elements
+ * Cleans up the SDK instance by removing DOM elements
  * Resets the SDK state to allow for re-initialization
  * @returns void
  */
 export const cleanup = (): void => {
-  // Unmount React root
-  if (root) {
-    root.unmount();
-  }
-
-  // Remove container from DOM
+  // Remove container from DOM (Preact unmounts automatically)
   if (container) {
     container.remove();
   }
@@ -33,7 +28,6 @@ export const cleanup = (): void => {
   updateState({
     isInitialized: false,
     container: null,
-    root: null,
   });
 
   console.log('SDK cleaned up');

@@ -1,4 +1,5 @@
 import './floating-button.css';
+import type { JSX } from 'preact';
 import type { PositionObject } from '../../types/config';
 import { IconRenderer } from '../../utils';
 
@@ -49,7 +50,7 @@ export const FloatingButton = ({
     ? ({
         '--button-bg-color': backgroundColor,
         '--button-text-color': '#fff', // White text when custom background is used
-      } as React.CSSProperties)
+      } as JSX.CSSProperties)
     : {};
 
   // Use IconRenderer to handle both custom images and default icon

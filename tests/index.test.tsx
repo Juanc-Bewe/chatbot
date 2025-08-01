@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/preact';
 import { expect, test } from 'vitest';
 import { FloatingButton } from '../src/sdk/components/FloatingButton';
 import { ChatWidget } from '../src/sdk/components/ChatWidget';

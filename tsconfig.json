@@ -3,6 +3,7 @@
     "lib": ["DOM", "ES2021"],
     "module": "ESNext",
     "jsx": "react-jsx",
+    "jsxImportSource": "preact",
     "strict": true,
     "skipLibCheck": true,
     "isolatedModules": true,
@@ -16,5 +17,5 @@
       "@lab/*": ["src/lab/*"]
     }
   },
-  "include": ["src", "global.d.ts"]
+  "include": ["src/sdk", "global.d.ts"]
 }
