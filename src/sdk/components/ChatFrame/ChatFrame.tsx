@@ -1,5 +1,5 @@
-import type React from 'react';
-import { useState, useEffect } from 'react';
+import type { JSX } from 'preact';
+import { useState, useEffect } from 'preact/hooks';
 import './chat-frame.css';
 
 /**
@@ -21,7 +21,7 @@ export interface ChatIframeProps {
  * @param props - ChatIframe props containing open state and position
  * @returns JSX element representing the iframe
  */
-export const ChatIframe: React.FC<ChatIframeProps> = ({ open, position }) => {
+export const ChatIframe = ({ open, position }: ChatIframeProps) => {
   const [mounted, setMounted] = useState(false);
   const [shouldAnimate, setShouldAnimate] = useState(false);
   const [windowSize, setWindowSize] = useState({
@@ -52,9 +52,9 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({ open, position }) => {
    * Handles transition end events to unmount iframe after exit animation
    * @param e - Transition event
    */
-  const handleTransitionEnd = (e: React.TransitionEvent) => {
+  const handleTransitionEnd = (e: Event) => {
     // Only unmount after exit animation completes
-    if (!open && e.propertyName === 'transform') {
+    if (!open && (e as TransitionEvent).propertyName === 'transform') {
       setMounted(false);
     }
   };
@@ -109,7 +109,7 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({ open, position }) => {
    * Generates CSS custom properties for dynamic positioning
    * @returns CSS custom properties object
    */
-  const getCSSProperties = (): React.CSSProperties => {
+  const getCSSProperties = (): JSX.CSSProperties => {
     const triggerSize = 60; // Size of the button
     const gap = 10; // Gap between button and iframe
     const offset = windowSize.width <= 768 ? 16 : 24;
@@ -119,7 +119,7 @@ export const ChatIframe: React.FC<ChatIframeProps> = ({ open, position }) => {
       '--chat-bottom-offset': `${offset + triggerSize + gap}px`,
       '--chat-left-offset': `${offset}px`,
       '--chat-right-offset': `${offset}px`,
-    } as React.CSSProperties;
+    } as JSX.CSSProperties;
   };
 
   return (

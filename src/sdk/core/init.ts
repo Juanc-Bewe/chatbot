@@ -1,5 +1,4 @@
-import React from 'react';
-import { createRoot } from 'react-dom/client';
+import { render, createElement } from 'preact';
 import { ChatWidget } from '../components';
 import type { SDKConfig } from '../types';
 import { isInitialized, updateState } from './state';
@@ -31,18 +30,13 @@ export const init = (config: SDKConfig): void => {
   newContainer.id = 'chatsdk-container';
   document.body.appendChild(newContainer);
 
-  // Render React app inside container
-  const newRoot = createRoot(newContainer);
-  newRoot.render(React.createElement(ChatWidget, { config }));
+  // Render Preact app inside container
+  render(createElement(ChatWidget, { config }), newContainer);
 
   updateState({
     container: newContainer,
-    root: newRoot,
     isInitialized: true,
   });
-
-  // Always attach to window for global access
-  attachToWindow();
 
   console.log('SDK initialized');
 };
@@ -75,3 +69,6 @@ const attachToWindow = (): void => {
       console.warn('Failed to attach SDK to window:', error);
     });
 };
+
+// Always attach to window for global access
+attachToWindow();

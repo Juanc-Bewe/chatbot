@@ -1,14 +1,12 @@
-import type React from 'react';
-
 /**
  * Chat icon component providing professional SVG icons for the chat button
  * @param props - Icon props
  * @returns JSX element representing a chat icon
  */
-export const ChatIcon: React.FC<{ size?: number; color?: string }> = ({
+export const ChatIcon = ({
   size = 26,
   color = 'currentColor',
-}) => (
+}: { size?: number; color?: string }) => (
   <svg
     width={size}
     height={size}

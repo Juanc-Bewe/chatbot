@@ -1,12 +1,8 @@
-import type { Root } from 'react-dom/client';
-
 // SDK State with proper types
 /** Flag indicating whether the SDK has been initialized */
 export let isInitialized: boolean = false;
 /** Reference to the DOM container element for the chat widget */
 export let container: HTMLDivElement | null = null;
-/** Reference to the React root instance for rendering the chat widget */
-export let root: Root | null = null;
 /** Flag indicating whether the iframe is currently visible */
 export let isIframeVisible: boolean = false;
 
@@ -19,7 +15,6 @@ export const debugState = () => {
   console.log('🧠 Module Variables Memory Debug:');
   console.log('isInitialized reference:', isInitialized);
   console.log('container reference:', container);
-  console.log('root reference:', root);
   console.log('isIframeVisible reference:', isIframeVisible);
 
   // This shows the module scope binding
@@ -28,7 +23,6 @@ export const debugState = () => {
   return {
     isInitialized,
     container,
-    root,
     isIframeVisible,
     executionCount: moduleExecutionCount,
   };
@@ -46,13 +40,11 @@ export const updateState = (
   newState: Partial<{
     isInitialized: boolean;
     container: HTMLDivElement | null;
-    root: Root | null;
     isIframeVisible: boolean;
   }>,
 ) => {
   if (newState.isInitialized !== undefined) isInitialized = newState.isInitialized;
   if (newState.container !== undefined) container = newState.container;
-  if (newState.root !== undefined) root = newState.root;
   if (newState.isIframeVisible !== undefined) isIframeVisible = newState.isIframeVisible;
 };
 
@@ -67,12 +59,11 @@ export const toggleIframeVisibility = (): boolean => {
 
 /**
  * Returns the current SDK state
- * @returns Object containing the current state of isInitialized, container, root, and isIframeVisible
+ * @returns Object containing the current state of isInitialized, container, and isIframeVisible
  */
 export const getState = () => ({
   isInitialized,
   container,
-  root,
   isIframeVisible,
 });
 

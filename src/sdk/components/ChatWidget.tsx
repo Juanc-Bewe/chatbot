@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'preact/hooks';
 import { ChatIframe } from './ChatFrame';
 import type { ChatWidgetProps } from '../types';
 import { FloatingButton } from './FloatingButton';

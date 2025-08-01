@@ -128,9 +128,7 @@ function App() {
     addLog(
       `Debug result: isInitialized=${debug.isInitialized}, executionCount=${
         debug.executionCount
-      }, container=${debug.container ? 'present' : 'null'}, root=${
-        debug.root ? 'present' : 'null'
-      }`,
+      }, container=${debug.container ? 'present' : 'null'}`,
     );
     updateStateInfo();
   };
@@ -141,7 +139,6 @@ function App() {
       isInitialized: state.isInitialized,
       containerExists: !!document.getElementById('chatsdk-container'),
       containerElement: state.container ? 'HTMLDivElement present' : null,
-      reactRoot: state.root ? 'React Root present' : null,
       timestamp: new Date().toLocaleTimeString(),
     });
   };
@@ -224,8 +221,8 @@ function App() {
                 id="color-select"
                 value={selectedColor}
                 onChange={(e) => {
-                  setSelectedColor(e.target.value);
-                  if (e.target.value === 'default') {
+                  setSelectedColor((e.target as HTMLSelectElement).value);
+                  if ((e.target as HTMLSelectElement).value === 'default') {
                     setSelectedColor('');
                   }
                 }}
@@ -243,7 +240,7 @@ function App() {
               <input
                 type="color"
                 value={selectedColor || '#000000'}
-                onChange={(e) => setSelectedColor(e.target.value)}
+                onChange={(e) => setSelectedColor((e.target as HTMLInputElement).value)}
                 style={colorInputStyle}
                 title="Custom color picker"
               />
@@ -258,7 +255,7 @@ function App() {
               type="url"
               id="icon-url-input"
               value={iconUrl}
-              onChange={(e) => setIconUrl(e.target.value)}
+              onChange={(e) => setIconUrl((e.target as HTMLInputElement).value)}
               style={{ ...inputStyle, flex: 1 }}
               placeholder="https://example.com/icon.png (optional)"
             />
@@ -276,7 +273,7 @@ function App() {
             <select
               id="position-select"
               value={selectedPosition}
-              onChange={(e) => setSelectedPosition(e.target.value)}
+              onChange={(e) => setSelectedPosition((e.target as HTMLSelectElement).value)}
               style={{ ...selectStyle, minWidth: '160px' }}
             >
               <option value="bottom-right">Bottom Right</option>
