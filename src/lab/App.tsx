@@ -125,13 +125,11 @@ function App() {
   const handleDebugState = () => {
     addLog('Debugging module state and memory...');
     const debug = debugState();
-    // addLog(
-    //   `Debug result: isInitialized=${debug.isInitialized}, executionCount=${
-    //     debug.executionCount
-    //   }, container=${debug.container ? 'present' : 'null'}, root=${
-    //     debug.root ? 'present' : 'null'
-    //   }`,
-    // );
+    addLog(
+      `Debug result: isInitialized=${debug.isInitialized}, executionCount=${
+        debug.executionCount
+      }, container=${debug.container ? 'present' : 'null'}`,
+    );
     updateStateInfo();
   };
 
@@ -141,7 +139,6 @@ function App() {
       isInitialized: state.isInitialized,
       containerExists: !!document.getElementById('chatsdk-container'),
       containerElement: state.container ? 'HTMLDivElement present' : null,
-      // reactRoot: state.root ? 'React Root present' : null,
       timestamp: new Date().toLocaleTimeString(),
     });
   };
